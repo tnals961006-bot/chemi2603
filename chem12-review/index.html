@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화학 빠른 복습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study aid: calm, readable, quick to scan mid-problem
+   IDEA a study notebook in the Basecamp manner: white sheets on a tinted paper desk, one blue action colour, yellow marker on what matters
+   PICTURE each tab opens with a live model: moving particles changing state, a cylinder you press or heat, an ion builder, a density calculator
+   COLOUR pastel paper ground that changes per tab, white sheets with soft shadow rings, blue #2457d6 actions, yellow marker, red heat in / blue heat out
+   TYPE Noto Sans KR 800 headings + Noto Sans KR 17px text
+   LAYOUT question strip, tabs, model sheet beside key points, OX and worked solutions below; one column under 760px */
+:root{color-scheme:light dark;--paper:light-dark(#fbf3e4,#17181c);--sheet:light-dark(#ffffff,#202229);--ink:light-dark(#1d1f24,#ecedf0);--mute:light-dark(#5f6470,#a7acb8);--line:light-dark(#ebe7de,#30333c);--pri:light-dark(#2457d6,#8eaaff);--pri-ink:light-dark(#fff,#0f1630);--pri-soft:light-dark(#eaf0ff,#242c44);--mark:light-dark(#ffe46b,#6d4fd8);--ok:light-dark(#18794a,#6fd39a);--okbg:light-dark(#e7f6ee,#1b2e24);--no:light-dark(#c0341d,#ff8f85);--nobg:light-dark(#fdecea,#3a1f1d);--hot:light-dark(#e0531f,#ff8a4c);--cold:light-dark(#1d6fe0,#6fb2ff);--glass:light-dark(#eef5fc,#1a2230);--edge:light-dark(#2c313c,#c9ced8);--ring:0 0 0 1px light-dark(rgb(0 0 0/.05),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(0 0 0/.06),rgb(0 0 0/.3)),0 10px 28px light-dark(rgb(40 30 10/.07),rgb(0 0 0/.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-t=gas]{--paper:light-dark(#e8f2fb,#15191f)}
+body[data-t=ion]{--paper:light-dark(#efeafb,#18161f)}
+body[data-t=dens]{--paper:light-dark(#e6f5ec,#141a17)}
+body[data-t=sol]{--paper:light-dark(#f4f1e6,#18181a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;transition:background .4s}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+sup,sub{font-size:.7em;line-height:0}
+.mk{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--mark) 75%,transparent) 52%);padding:0 2px;font-weight:700}
+.top{max-width:1120px;margin:0 auto;padding:22px max(3vw,16px) 8px}
+.top h1{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.top p{margin:4px 0 12px;color:var(--mute);font-size:15px}
+.qs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qs span{font-size:14px;color:var(--mute);margin-right:2px;font-weight:700}
+.qs button{width:44px;height:44px;border-radius:12px;border:0;background:var(--sheet);box-shadow:var(--ring);font-weight:800;font-size:17px}
+.qs button.on{background:var(--pri);color:var(--pri-ink)}
+.qbar{margin-top:12px;background:var(--sheet);box-shadow:var(--ring);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qbar b{font-size:16px}
+.qbar .muted{font-size:14px}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs div{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 max(3vw,16px)}
+.tabs button{border:0;background:none;border-bottom:3px solid transparent;padding:12px 4px 9px;font-weight:700;font-size:16px;color:var(--mute);min-height:52px;line-height:1.3}
+.tabs button small{display:block;font-weight:500;font-size:12px}
+.tabs button.on{color:var(--pri);border-color:var(--pri)}
+main{max-width:1120px;margin:0 auto;padding:22px max(3vw,16px) 40px}
+h2{font-size:clamp(24px,3vw,30px);margin:0 0 2px;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.lead{color:var(--mute);margin:0 0 16px;font-size:15px}
+h3{font-size:18px;margin:0 0 10px;line-height:1.35}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.sheet{background:var(--sheet);border-radius:18px;padding:clamp(16px,2.4vw,24px);box-shadow:var(--ring);scroll-margin-top:72px}
+.sp{margin-top:16px}
+.flash{animation:fl 1.4s ease}
+@keyframes fl{0%{box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 50%,transparent),var(--ring)}100%{box-shadow:var(--ring)}}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.keys li{padding:2px 0 10px 16px;border-bottom:1px solid var(--line);position:relative}
+.keys li:last-child{border-bottom:0;padding-bottom:0}
+.keys li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--pri)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.tag.h{background:color-mix(in srgb,var(--hot) 15%,transparent);color:var(--hot)}
+.tag.c{background:color-mix(in srgb,var(--cold) 15%,transparent);color:var(--cold)}
+.tag.q{background:var(--pri-soft);color:var(--pri)}
+.btn{border:0;border-radius:12px;background:var(--pri);color:var(--pri-ink);font-weight:700;padding:10px 16px;min-height:44px;font-size:15px}
+.btn.ghost{background:var(--pri-soft);color:var(--pri)}
+.btn:disabled{opacity:.35;cursor:default}
+.seg{display:inline-flex;background:var(--pri-soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;min-height:42px;color:var(--mute)}
+.seg button.on{background:var(--sheet);color:var(--pri);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+canvas{width:100%;display:block;border-radius:14px}
+#sc{height:280px;background:var(--glass)}
+#gc{height:340px}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.chg button{border:0;border-radius:14px;padding:10px 12px;min-height:62px;text-align:left;font-weight:800;font-size:17px;line-height:1.3;box-shadow:var(--ring);background:var(--sheet)}
+.chg button small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.chg button.h{border-left:5px solid var(--hot)}
+.chg button.c{border-left:5px solid var(--cold)}
+.banner{margin-top:12px;border-radius:14px;padding:12px 16px;font-size:16px}
+.banner.h{background:color-mix(in srgb,var(--hot) 12%,var(--sheet))}
+.banner.c{background:color-mix(in srgb,var(--cold) 12%,var(--sheet))}
+.banner.n{background:var(--pri-soft)}
+.state{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.state span{border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;background:var(--pri-soft);color:var(--mute)}
+.state span.on{background:var(--pri);color:var(--pri-ink)}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ctl output{font-weight:800;font-size:18px;min-width:5.5em;text-align:center}
+.ctl button{width:48px;height:48px;border-radius:12px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:800;font-size:22px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.read{display:grid;margin-top:12px}
+.read div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:16px}
+.read span{color:var(--mute)}
+.read b.same{color:var(--ok)}
+.read b.up{color:var(--hot)}
+.read b.down{color:var(--cold)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;color:var(--pri);background:var(--pri-soft);border-radius:12px;padding:9px 14px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:0;box-shadow:var(--ring);background:var(--sheet);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;font-size:15px}
+.chips button.on{background:var(--pri);color:var(--pri-ink)}
+.ion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+svg.fig{width:100%;height:auto;display:block}
+.cstep{display:flex;align-items:center;gap:8px}
+.cstep button{width:44px;height:44px;border-radius:12px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:800;font-size:22px}
+.cstep output{font-size:26px;font-weight:800;min-width:40px;text-align:center;color:var(--pri)}
+.big{font-size:clamp(32px,4.6vw,44px);font-weight:800;line-height:1.1;font-family:"Times New Roman",serif}
+.res{border-radius:14px;padding:12px 16px;margin-top:12px;font-size:16px;background:var(--pri-soft)}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc label{font-size:14px;color:var(--mute);display:grid;gap:4px;font-weight:700}
+.calc input{border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--sheet);border-radius:12px;padding:8px 12px;font-size:18px;min-height:48px;width:100%}
+.ox{display:grid;gap:10px}
+.oxi{border-radius:14px;background:color-mix(in srgb,var(--paper) 45%,var(--sheet));padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.oxi p{margin:0;font-size:16px}
+.oxi .bt{display:flex;gap:6px}
+.oxi .bt button{width:48px;height:44px;border-radius:12px;border:0;background:var(--sheet);box-shadow:var(--ring);font-weight:800;font-size:18px}
+.oxi .bt button.ok{background:var(--okbg);color:var(--ok)}
+.oxi .bt button.no{background:var(--nobg);color:var(--no)}
+.oxi .why{grid-column:1/-1;font-size:15px}
+.oxi .why.ok{color:var(--ok)}
+.oxi .why.no{color:var(--no)}
+.score{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sol{display:grid;gap:14px}
+.solq{background:var(--sheet);box-shadow:var(--ring);border-radius:18px;padding:16px 20px;scroll-margin-top:72px}
+.solq header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.solq h3{margin:0}
+.solq .meta{font-size:14px;color:var(--mute)}
+.ans{display:inline-block;font-weight:800;color:var(--pri);background:var(--pri-soft);border-radius:10px;padding:2px 12px;font-size:17px}
+.solq ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.solq li{font-size:16px;padding-left:2.2em;text-indent:-2.2em}
+.solq li b.o{color:var(--ok)}
+.solq li b.x{color:var(--no)}
+.solq .core{margin-top:10px;font-size:15px;background:color-mix(in srgb,var(--mark) 22%,var(--sheet));border-radius:12px;padding:10px 14px}
+.hidden{display:none}
+.foot{text-align:center;font-size:14px;color:var(--mute);padding:10px 16px 28px}
+.foot button{border:0;background:none;color:var(--pri);font-weight:700;font-size:14px;min-height:40px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
+@media(max-width:760px){.grid,.ion,.two{grid-template-columns:1fr}.tabs button small{display:none}.tabs button{font-size:14px}}
+@media(max-width:480px){.calc,.chg{grid-template-columns:1fr}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}body{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>중1·2 화학 빠른 복습</h1>
+  <p>막힌 문제 번호를 누르면 필요한 개념과 해설로 바로 가요.</p>
+  <div class="qs" id="qs"></div>
+  <div id="qbar"></div>
+</header>
+<nav class="tabs" aria-label="개념"><div id="tabs"></div></nav>
+<main id="main"></main>
+<div class="foot">7~8쪽 기출 1~8번 대비 · <button id="rst">OX 기록 지우기</button></div>
+<script>
+{
+const KEY='chem12-review-v2';
+let S={tab:'state',ox:{},st:'s',gm:'p',pl:1,tl:2,el:'Na',e:11,mass:200,vol:200,open:{}};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TABS=[['state','상태 변화','중1 Ⅴ'],['gas','기체의 성질','중1 Ⅳ'],['ion','원자와 이온','중2 Ⅰ'],['dens','밀도·분리','중2 Ⅵ'],['sol','문제 해설','1~8번']];
+const QI={1:['2026년 1번','state','c-state','상태 변화'],2:['2026년 7번','gas','c-gas','온도와 기체의 부피'],3:['2025년 13번','gas','c-gas','압력과 기체의 부피'],4:['2022년 7번','state','c-curve','가열 곡선'],5:['2026년 15번','ion','c-ion','원자와 이온'],6:['2025년 7번','ion','c-ion','이온 모형'],7:['2024년 8번','dens','c-dens','밀도'],8:['2021년 9번','dens','c-sep','혼합물의 분리']};
+const SOL={
+1:['① 기화, 승화',[['㉠','몸에 묻은 물(액체)이 수증기(기체)가 되면서 몸의 열을 흡수해 시원해져요. → <span class="mk">기화</span>',1],['㉡','드라이아이스(고체)가 액체를 거치지 않고 바로 기체가 되어 작아져요. → <span class="mk">승화</span>',1]],'기화와 승화(고체 → 기체)는 모두 주위의 열을 흡수해요.'],
+2:['④ ㄴ, ㄷ',[['ㄱ','입구를 고무마개로 막았으므로 분자가 들어오거나 나가지 않아요. 분자 개수는 (가)와 (나)에서 같아요.',0],['ㄴ','(다)는 뜨거운 물에 넣어 온도가 더 높으므로 분자 운동이 (나)보다 활발해요.',1],['ㄷ','햇볕에 과자 봉지를 두면 봉지 속 기체의 온도가 높아져 분자 운동이 활발해지고 부피가 커져 부풀어요.',1]],'압력이 일정할 때 온도가 높아지면 기체의 부피가 커져요(샤를 법칙). 분자 수·크기는 그대로예요.'],
+3:['① ㄱ',[['ㄱ','부피가 줄어든 (나)에서 분자가 벽에 더 자주 충돌하므로 압력은 (나)가 (가)보다 커요.',1],['ㄴ','압력·부피가 변해도 분자의 크기는 변하지 않아요.',0],['ㄷ','분자 운동은 온도에 따라 달라져요. 온도가 같으므로 (가)와 (나)에서 같아요.',0]],'온도가 일정할 때 압력이 커지면 부피가 작아져요(보일 법칙). 분자 사이 거리만 가까워져요.'],
+4:['③ ㄷ',[['ㄱ','t₁~t₂는 첫 번째 온도가 일정한 구간으로 고체가 액체가 되는 융해가 일어나요. 액화가 아니에요.',0],['ㄴ','t₂~t₃는 온도가 올라가는 구간이에요. 이때 흡수한 열은 액체의 온도를 높이는 데 쓰여요.',0],['ㄷ','㉠은 끓는점에서 기화가 일어나는 중이므로 액체와 기체 2가지 상태로 있어요.',1]],'가열 곡선에서 온도가 일정한 구간 = 상태 변화 구간이에요. 두 상태가 함께 있고, 열은 상태 변화에만 쓰여요.'],
+5:['① 1',[['b','O²⁻: 원자핵 +8, 전자 2개를 얻어 10개 → 5b = 10, b = 2',1],['a','Mg 원자: 원자핵 전하량 = 전자 수 = 12 → 3a = 12, a = 4',1],['n','Caⁿ⁺: 전자 9b = 18개, 원자핵 +20 → 전자 2개를 잃음, n = 2',1],['계산','n × b/a = 2 × 2/4 = 1',1]],'이온의 전하 = 원자핵 전하량 − 전자 수. 원자핵 전하량은 이온이 되어도 그대로예요.'],
+6:['④ ㄴ, ㄷ',[['ㄱ','모형에서 F⁻의 전자는 10개. F⁻은 전자 1개를 얻은 것이므로 F 원자의 전자는 9개예요.',0],['ㄴ','Al³⁺의 전자는 10개이므로 Al 원자의 전자는 13개. 전자 3개를 잃으면 Al³⁺이 돼요.',1],['ㄷ','원자는 원자핵 전하량 = 전자 수. Al은 +13, F는 +9이므로 Al이 더 커요.',1]],'양이온: 원자 전자 = 이온 전자 + 잃은 수. 음이온: 원자 전자 = 이온 전자 − 얻은 수.'],
+7:['④ ㄱ, ㄷ',[['ㄱ','밀도 = 질량 ÷ 부피. ㉠은 200 ÷ 200 = 1 g/mL로 물(100 ÷ 100 = 1 g/mL)과 같으므로 물이에요.',1],['ㄴ','같은 물이어도 100 g, 200 g으로 달라요. 질량은 양에 따라 달라지므로 물질의 특성이 아니에요.',0],['ㄷ','물 1 g/mL > 에탄올 0.789 g/mL (78.9 ÷ 100)',1]],'질량·부피는 물질의 특성이 아니고, 밀도는 물질의 특성이에요.'],
+8:['② ㄴ',[['ㄱ','(가) 증류에서는 끓는점이 낮은 물질이 먼저 분리돼요. X가 먼저 나왔으므로 끓는점은 X가 Y보다 낮아요.',0],['ㄴ','(나) 분별 깔때기에서 Y가 아래층에 있고 먼저 나왔으므로 밀도는 Y > Z예요.',1],['ㄷ','원유에서 휘발유를 분리하는 것은 끓는점 차를 이용하는 증류, 즉 (가)의 원리예요.',0]],'증류 = 끓는점 차(끓는점 낮은 것이 먼저), 분별 깔때기 = 밀도 차(밀도 큰 아래층이 먼저).']};
+const OX={
+state:[['가열 곡선에서 온도가 일정한 구간에서는 두 가지 상태가 함께 있다.',1,'상태 변화가 일어나는 중이라 두 상태가 함께 있어요.'],['가열 곡선에서 온도가 올라가는 구간에서 흡수한 열은 상태 변화에 쓰인다.',0,'온도가 올라가는 구간의 열은 온도를 높이는 데 쓰여요.'],['드라이아이스의 크기가 점점 작아지는 것은 기화이다.',0,'고체가 바로 기체가 되므로 승화예요.'],['몸에 묻은 물이 기화하면 몸의 열을 빼앗아 시원해진다.',1,'기화는 주위의 열을 흡수해요.']],
+gas:[['피스톤을 눌러 부피를 줄이면 기체 분자의 크기가 작아진다.',0,'분자 사이 거리만 가까워지고 크기는 그대로예요.'],['온도가 같으면 압력이 변해도 분자 운동의 활발한 정도는 같다.',1,'분자 운동은 온도에 따라 달라져요.'],['입구를 막은 주사기를 얼음물에 넣으면 기체 분자의 개수가 줄어든다.',0,'분자 수는 그대로, 부피만 줄어요.'],['햇볕에 둔 과자 봉지가 부푸는 것은 온도가 높아져 기체의 부피가 커졌기 때문이다.',1,'온도가 높아지면 분자 운동이 활발해져 부피가 커져요.']],
+ion:[['원자는 원자핵의 (+)전하량과 전자 수가 같아 전기적으로 중성이다.',1,'예: 나트륨 원자는 원자핵 +11, 전자 11개예요.'],['원자가 이온이 될 때 원자핵의 전하량도 변한다.',0,'이온은 전자만 잃거나 얻어요.'],['F⁻의 전자가 10개이면 F 원자의 전자는 11개이다.',0,'얻은 전자 1개를 빼면 9개예요.'],['양이온은 원자가 전자를 잃어서 생긴다.',1,'전자를 잃으면 (+)전하가 더 많아져요.']],
+dens:[['질량은 물질의 특성이다.',0,'질량·부피는 양에 따라 달라져요.'],['같은 온도·압력에서 밀도는 양에 관계없이 물질마다 일정하다.',1,'물 100 mL든 200 mL든 1 g/mL예요.'],['증류하면 끓는점이 높은 물질이 먼저 분리된다.',0,'끓는점이 낮은 물질이 먼저 끓어 나와요.'],['분별 깔때기에서 먼저 빠져나오는 것은 밀도가 큰 액체이다.',1,'밀도가 큰 액체가 아래층에 있어요.'],['원유에서 휘발유를 분리하는 원리는 밀도 차이다.',0,'끓는점 차를 이용한 증류예요.']]};
+const oxCard=t=>{const L=OX[t];const n=L.filter((x,i)=>S.ox[t+i]===x[1]).length;
+return `<div class="sheet sp"><div class="row" style="justify-content:space-between"><h3 style="margin:0">OX로 확인</h3><span class="score">${L.length}개 중 ${n}개 맞힘</span></div><div class="ox" style="margin-top:12px">${L.map(([q,a,w],i)=>{const p=S.ox[t+i];const ok=p===a;return `<div class="oxi"><p>${q}</p><div class="bt">${[1,0].map(v=>`<button data-a="ox" data-v="${t+i}:${v}" class="${p===v?(ok?'ok':'no'):''}" aria-label="${v?'맞다':'틀리다'}">${v?'O':'X'}</button>`).join('')}</div>${p!=null?`<p class="why ${ok?'ok':'no'}">${ok?'맞아요.':'아니에요.'} ${w}</p>`:''}</div>`}).join('')}</div></div>`};
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const rc=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let raf=0;const stopAnim=()=>cancelAnimationFrame(raf);
+const fitCanvas=cv=>{const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return [c,W,H]};
+
+/* ---------- 상태 변화 ---------- */
+const STN={s:'고체',l:'액체',g:'기체'};
+const CHG={s:[['l','융해','h'],['g','승화','h']],l:[['s','응고','c'],['g','기화','h']],g:[['l','액화','c'],['s','승화','c']]};
+let lastChg=null,heatT=0;
+const vState=()=>{const ch=CHG[S.st];const b=lastChg?`<div class="banner ${lastChg[2]}"><b>${lastChg[1]}</b> · ${STN[lastChg[0]]} → ${STN[S.st]} · ${lastChg[2]==='h'?'<b style="color:var(--hot)">열을 흡수해요</b> → 주위가 차가워져요':'<b style="color:var(--cold)">열을 방출해요</b> → 주위가 따뜻해져요'}</div>`:`<div class="banner n">아래 버튼을 눌러 상태를 바꿔 보세요. 입자의 <b>배열</b>과 <b>움직임</b>이 어떻게 달라지는지 보세요.</div>`;
+return `<h2>물질의 상태 변화</h2><p class="lead">기출 1번, 4번에 필요한 내용이에요.</p>
+<div class="grid"><div class="sheet" id="c-state"><div class="state">${['s','l','g'].map(k=>`<span class="${S.st===k?'on':''}">${STN[k]}</span>`).join('')}</div><canvas id="sc" role="img" aria-label="${STN[S.st]} 상태의 입자 모형"></canvas>
+<div class="chg">${ch.map(([to,n,k])=>`<button class="${k}" data-a="chg" data-v="${to}:${n}:${k}">${n} → ${STN[to]}<small>${k==='h'?'열 흡수':'열 방출'}</small></button>`).join('')}</div>${b}</div>
+<div class="sheet"><h3>꼭 기억할 것</h3><ul class="keys">
+<li><span class="tag h">열 흡수</span> <span class="mk">융해, 기화, 승화(고체 → 기체)</span><br>주위가 차가워져요. 예: 몸에 묻은 물이 마르면 시원함(기화)</li>
+<li><span class="tag c">열 방출</span> <span class="mk">응고, 액화, 승화(기체 → 고체)</span><br>주위가 따뜻해져요.</li>
+<li><b>승화</b>는 액체를 거치지 않는 변화예요. 예: 드라이아이스가 점점 작아짐</li>
+<li>상태가 변해도 <span class="mk">분자의 종류와 개수는 그대로</span>예요. 배열과 거리만 바뀌어요.</li></ul></div></div>
+<div class="sheet sp" id="c-curve"><div class="grid" style="align-items:center"><div>${curve()}</div><div><h3>가열 곡선 읽기</h3><ul class="keys">
+<li><span class="mk">온도가 일정한 구간 = 상태 변화 구간</span>. 흡수한 열은 상태 변화에만 쓰여요.</li>
+<li>이 구간에서는 <b>두 가지 상태가 함께</b> 있어요(고체+액체, 액체+기체).</li>
+<li><b>온도가 올라가는 구간</b>의 열은 온도를 높이는 데 쓰여요.</li>
+<li>첫 번째 수평 구간 = 녹는점(융해), 두 번째 = 끓는점(기화)</li></ul></div></div></div>
+${oxCard('state')}`};
+function curve(){const pts=[[40,230],[110,160],[170,160],[330,60],[420,60]];
+let g=`<line x1="40" y1="240" x2="460" y2="240" stroke="var(--edge)"/><line x1="40" y1="240" x2="40" y2="30" stroke="var(--edge)"/><text x="46" y="30" font-size="15" fill="var(--mute)">온도</text><text x="458" y="264" text-anchor="end" font-size="15" fill="var(--mute)">가열 시간</text><rect x="110" y="40" width="60" height="200" fill="var(--mark)" opacity=".28"/><rect x="330" y="40" width="90" height="200" fill="var(--mark)" opacity=".28"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--pri)" stroke-width="4" stroke-linejoin="round"/><line x1="40" y1="160" x2="110" y2="160" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="40" y1="60" x2="330" y2="60" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="34" y="165" text-anchor="end" font-size="14" fill="var(--mute)">녹는점</text><text x="34" y="65" text-anchor="end" font-size="14" fill="var(--mute)">끓는점</text>`;
+[[66,216,'고체',0],[140,150,'고체+액체',0],[140,186,'융해',1],[255,128,'액체',0],[375,50,'액체+기체',0],[375,88,'기화',1]].forEach(([x,y,t,h])=>g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="${h?800:600}" fill="${h?'var(--hot)':'var(--ink)'}" style="paint-order:stroke;stroke:var(--sheet);stroke-width:5px">${t}</text>`);
+return `<svg class="fig" viewBox="-36 18 506 256" role="img" aria-label="가열 곡선">${g}</svg>`}
+let SP=[];
+function stateInit(){const cv=document.getElementById('sc');if(!cv)return;const N=24;
+if(SP.length!==N){let s=5;const r=()=>(s=s*16807%2147483647)/2147483647;SP=Array.from({length:N},()=>({x:.2+.6*r(),y:.6+.35*r(),vx:0,vy:0}))}
+const step=()=>{const[c,W,H]=fitCanvas(cv);const R=Math.max(9,Math.min(13,W/34));const st=S.st;const cols=6,rows=4,gap=R*2.15,gx=W/2-(cols-1)*gap/2,gy=H-14-R-(rows-1)*gap;
+c.clearRect(0,0,W,H);
+SP.forEach((p,i)=>{let X=p.x*W,Y=p.y*H;
+if(st==='s'){const tx=gx+(i%cols)*gap,ty=gy+Math.floor(i/cols)*gap;p.vx=(tx-X)*.08+(red?0:(Math.random()-.5)*1.2);p.vy=(ty-Y)*.08+(red?0:(Math.random()-.5)*1.2)}
+else if(st==='l'){p.vx+=(Math.random()-.5)*.6;p.vy+=(Math.random()-.5)*.6+.25;const sp=Math.hypot(p.vx,p.vy),mx=1.6;if(sp>mx){p.vx*=mx/sp;p.vy*=mx/sp}}
+else{const sp=Math.hypot(p.vx,p.vy)||1,t=5.2;p.vx=p.vx/sp*(sp+(t-sp)*.08);p.vy=p.vy/sp*(sp+(t-sp)*.08);if(sp<.5){const a=Math.random()*6.283;p.vx=Math.cos(a)*3;p.vy=Math.sin(a)*3}}
+if(red&&st!=='s'){p.vx*=0;p.vy*=0}
+X+=p.vx;Y+=p.vy;const top=st==='l'?H*.46:R;
+if(X<R){X=R;p.vx=Math.abs(p.vx)}if(X>W-R){X=W-R;p.vx=-Math.abs(p.vx)}if(Y<top){Y=top;p.vy=Math.abs(p.vy)}if(Y>H-R){Y=H-R;p.vy=-Math.abs(p.vy)}
+p.x=X/W;p.y=Y/H});
+if(S.st==='l'){for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=SP[i],b=SP[j];let dx=(b.x-a.x)*W,dy=(b.y-a.y)*H,d=Math.hypot(dx,dy)||.01,m=R*2.05;if(d<m){const k=(m-d)/2/d;dx*=k;dy*=k;a.x-=dx/W;a.y-=dy/H;b.x+=dx/W;b.y+=dy/H}}}
+const pc=rc('--pri');c.fillStyle=pc;SP.forEach(p=>{c.beginPath();c.arc(p.x*W,p.y*H,R,0,6.283);c.fill()});
+c.fillStyle='rgba(255,255,255,.45)';SP.forEach(p=>{c.beginPath();c.arc(p.x*W-R*.3,p.y*H-R*.3,R*.32,0,6.283);c.fill()});
+if(heatT>0&&lastChg){heatT--;const col=rc(lastChg[2]==='h'?'--hot':'--cold'),inw=lastChg[2]==='h';c.strokeStyle=col;c.fillStyle=col;c.lineWidth=4;c.globalAlpha=Math.min(1,heatT/30);
+[[0,.3],[0,.7],[1,.3],[1,.7]].forEach(([sd,fy])=>{const y=fy*H,x0=sd?W-6:6,dir=(sd?-1:1)*(inw?1:-1),x1=x0+dir*34*(inw?1:1);const xs=inw?x0:x0+(sd?-34:34),xe=inw?x0+(sd?-34:34):x0+(sd?-34:34)+dir*0;
+const a=inw?[sd?W-4:4,sd?W-40:40]:[sd?W-40:40,sd?W-4:4];c.beginPath();c.moveTo(a[0],y);c.lineTo(a[1],y);c.stroke();const hx=a[1],hd=a[1]>a[0]?1:-1;c.beginPath();c.moveTo(hx+hd*8,y);c.lineTo(hx-hd*2,y-7);c.lineTo(hx-hd*2,y+7);c.closePath();c.fill()});
+c.font='700 14px "Noto Sans KR",sans-serif';c.textAlign='center';c.fillText(inw?'열 흡수':'열 방출',W/2,20);c.globalAlpha=1}
+raf=requestAnimationFrame(step)};stopAnim();step()}
+
+/* ---------- 기체 ---------- */
+const GM={p:{n:'압력을 바꿔 보기',sub:'온도 일정',lv:['추 1개','추 2개','추 3개'],V:[6,3,2]},t:{n:'온도를 바꿔 보기',sub:'압력 일정',lv:['얼음물','실온','뜨거운 물'],V:[4,5,6]}};
+const vGas=()=>{const m=GM[S.gm],L=S.gm==='p'?S.pl:S.tl;
+const basePL=1,baseTL=2;const lvP=S.gm==='p'?L:1,lvT=S.gm==='t'?L:2;
+const cmp=(a,b,up,dn)=>a===b?['그대로','same']:a>b?[up,'up']:[dn,'down'];
+const mv=cmp(lvT,2,'활발','느림'),vv=S.gm==='p'?cmp(1,lvP,'커짐','작아짐'):cmp(lvT,2,'커짐','작아짐'),cl=S.gm==='p'?cmp(lvP,1,'많아짐','그대로'):cmp(lvT,2,'많아짐','적어짐');
+return `<h2>기체의 압력·온도와 부피</h2><p class="lead">기출 2번, 3번에 필요한 내용이에요.</p>
+<div class="grid"><div class="sheet" id="c-gas"><div class="seg">${Object.entries(GM).map(([k,v])=>`<button class="${S.gm===k?'on':''}" data-a="gm" data-v="${k}">${v.n}<small style="display:block;font-weight:500;font-size:12px">${v.sub}</small></button>`).join('')}</div>
+<canvas id="gc" role="img" aria-label="실린더 속 기체 분자 모형" style="margin-top:12px"></canvas>
+<div class="ctl"><button data-a="lv" data-v="-1" ${L<=1?'disabled':''} aria-label="낮추기">−</button><output>${m.lv[L-1]}</output><button data-a="lv" data-v="1" ${L>=3?'disabled':''} aria-label="높이기">+</button><span class="score">${S.gm==='p'?'추를 올리면 압력이 커져요':'물의 온도를 바꿔요'}</span></div></div>
+<div class="sheet"><h3>${S.gm==='p'?'온도 일정 · <span class="mk">압력 ↑ → 부피 ↓</span> <span class="tag q">보일 법칙</span>':'압력 일정 · <span class="mk">온도 ↑ → 부피 ↑</span> <span class="tag q">샤를 법칙</span>'}</h3>
+<div class="read"><div><span>분자 수</span><b class="same">그대로</b></div><div><span>분자 크기</span><b class="same">그대로</b></div><div><span>분자 운동</span><b class="${mv[1]}">${S.gm==='p'?'그대로 (온도 같음)':mv[0]}</b></div><div><span>부피</span><b class="${vv[1]}">${m.V[L-1]}칸 (${vv[0]})</b></div><div><span>분자 사이 거리</span><b class="${vv[1]}">${vv[1]==='same'?'그대로':vv[1]==='up'?'멀어짐':'가까워짐'}</b></div></div>
+<ul class="keys" style="margin-top:14px">${S.gm==='p'?'<li>부피가 줄면 분자가 벽에 <b>더 자주 충돌</b> → 압력이 커져요.</li><li>예: 주사기 입구를 막고 피스톤 누르기, 높은 산에서 과자 봉지가 부풂</li>':'<li>온도가 높아지면 분자 운동이 활발해져 부피가 커져요.</li><li>예: 찌그러진 탁구공을 뜨거운 물에 넣기, 햇볕에 둔 과자 봉지가 부풂</li>'}</ul>
+<div class="links"><a href="https://javalab.org/ko/boyles_law_2/" target="_blank" rel="noopener">자바실험실 · 보일 법칙 ↗</a><a href="https://javalab.org/ko/charles_law/" target="_blank" rel="noopener">자바실험실 · 샤를 법칙 ↗</a></div></div></div>
+${oxCard('gas')}`};
+let GP=[],gV=0;
+function gasInit(){const cv=document.getElementById('gc');if(!cv)return;const N=16;if(GP.length!==N){let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;GP=Array.from({length:N},()=>({x:r(),y:r(),a:r()*6.283}))}
+const L=S.gm==='p'?S.pl:S.tl,V=GM[S.gm].V[L-1],T=S.gm==='t'?L:2;if(!gV)gV=V;
+const step=()=>{const[c,W,H]=fitCanvas(cv);c.clearRect(0,0,W,H);gV+=(V-gV)*(red?1:.06);
+const bw=Math.min(W*.62,260),bx=(W-bw)/2,bot=H-(S.gm==='t'?64:20),unit=(bot-40)/6.6,h=gV*unit,top=bot-h;
+const ed=rc('--edge'),pr=rc('--pri'),gl=rc('--glass'),mu=rc('--mute'),hot=rc('--hot'),cold=rc('--cold');
+if(S.gm==='t'){const wc=T===1?cold:T===3?hot:mu;c.fillStyle=wc;c.globalAlpha=.18;c.fillRect(bx-30,bot-50,bw+60,64);c.globalAlpha=1;c.fillStyle=wc;c.font='700 14px "Noto Sans KR",sans-serif';c.textAlign='center';c.fillText(GM.t.lv[T-1],W/2,H-8)}
+c.fillStyle=gl;c.fillRect(bx,top,bw,h);
+c.strokeStyle=mu;c.globalAlpha=.5;c.lineWidth=1;for(let k=1;k<=6;k++){const y=bot-k*unit;c.beginPath();c.moveTo(bx+bw,y);c.lineTo(bx+bw+10,y);c.stroke();c.fillStyle=mu;c.font='12px sans-serif';c.textAlign='left';c.fillText(k,bx+bw+14,y+4)}c.globalAlpha=1;
+c.strokeStyle=ed;c.lineWidth=3;c.beginPath();c.moveTo(bx,24);c.lineTo(bx,bot);c.lineTo(bx+bw,bot);c.lineTo(bx+bw,24);c.stroke();
+c.fillStyle=ed;c.fillRect(bx+3,top-12,bw-6,12);c.fillRect(bx+bw/2-6,top-40,12,28);
+if(S.gm==='p'){for(let k=0;k<S.pl;k++){c.fillStyle=ed;c.fillRect(bx+bw/2-30,top-40-(k+1)*22,60,19);c.fillStyle=rc('--sheet');c.font='700 12px sans-serif';c.textAlign='center';c.fillText('추',bx+bw/2,top-40-(k+1)*22+14)}}
+const sp=red?0:(.004+.0035*(T-1)),R=9,pc=T===1?cold:T===3?hot:pr;c.fillStyle=pc;
+GP.forEach(p=>{p.x+=Math.cos(p.a)*sp*260/bw;p.y+=Math.sin(p.a)*sp*260/Math.max(h,40);if(p.x<0||p.x>1){p.a=Math.PI-p.a;p.x=Math.max(0,Math.min(1,p.x))}if(p.y<0||p.y>1){p.a=-p.a;p.y=Math.max(0,Math.min(1,p.y))}
+c.beginPath();c.arc(bx+R+3+p.x*(bw-2*R-6),top+R+3+p.y*Math.max(1,h-2*R-6),R,0,6.283);c.fill()});
+raf=requestAnimationFrame(step)};stopAnim();step()}
+
+/* ---------- 원자와 이온 ---------- */
+const EL=[['Li',3,'리튬',1],['O',8,'산소',-2],['F',9,'플루오린',-1],['Na',11,'나트륨',1],['Mg',12,'마그네슘',2],['Al',13,'알루미늄',3],['Cl',17,'염소',-1],['Ca',20,'칼슘',2]];
+const IONN={Li:'리튬 이온',O:'산화 이온',F:'플루오린화 이온',Na:'나트륨 이온',Mg:'마그네슘 이온',Al:'알루미늄 이온',Cl:'염화 이온',Ca:'칼슘 이온'};
+const chg=c=>c===0?'':`<sup>${Math.abs(c)>1?Math.abs(c):''}${c>0?'+':'−'}</sup>`;
+function ionModel(Z,e){let g=`<circle cx="130" cy="130" r="118" fill="var(--pri-soft)"/><circle cx="130" cy="130" r="30" fill="var(--hot)"/><text x="130" y="137" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">+${Z}</text>`;
+const inner=Math.min(e,2),outer=e-inner;const put=(n,r,off)=>{for(let i=0;i<n;i++){const a=off+i*2*Math.PI/n;const x=130+r*Math.cos(a),y=130+r*Math.sin(a);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="var(--sheet)" stroke="var(--cold)" stroke-width="2"/><line x1="${(x-4.5).toFixed(1)}" x2="${(x+4.5).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--cold)" stroke-width="2.2"/>`}};
+put(inner,52,-Math.PI/2);put(outer,94,-Math.PI/2+.2);return `<svg class="fig" viewBox="0 0 260 260" style="max-width:300px;margin:0 auto" role="img" aria-label="원자 모형">${g}</svg>`}
+const vIon=()=>{const el=EL.find(x=>x[0]===S.el)||EL[3],[sym,Z,nm,usual]=el;S.e=Math.max(Math.max(0,Z-3),Math.min(Z+3,S.e));const c=Z-S.e;
+const kind=c===0?`<b>${nm} 원자</b> · 원자핵 전하량(+${Z}) = 전자 수(${S.e}) → 중성`:c>0?`<b>양이온</b> · 전자 ${c}개를 <b>잃음</b><br>전하 = (+${Z}) − ${S.e} = +${c}${c===usual?` · ${IONN[sym]}`:''}`:`<b>음이온</b> · 전자 ${-c}개를 <b>얻음</b><br>전하 = (+${Z}) − ${S.e} = −${-c}${c===usual?` · ${IONN[sym]}`:''}`;
+return `<h2>원자와 이온</h2><p class="lead">기출 5번, 6번에 필요한 내용이에요.</p>
+<div class="grid"><div class="sheet" id="c-ion"><h3>이온 만들기</h3><div class="chips">${EL.map(x=>`<button class="${x[0]===sym?'on':''}" data-a="el" data-v="${x[0]}">${x[0]} ${x[2]}</button>`).join('')}</div>
+<div class="ion"><div>${ionModel(Z,S.e)}</div><div><div class="big">${sym}${chg(c)}</div><p class="score" style="margin:4px 0 12px">자주 나오는 이온: ${sym}${chg(usual)}</p><div class="row"><span class="score">전자 수</span><div class="cstep"><button data-a="e" data-v="-1" aria-label="전자 빼기">−</button><output>${S.e}</output><button data-a="e" data-v="1" aria-label="전자 더하기">+</button></div></div><div class="res">${kind}</div><p class="score" style="margin-top:8px">원자핵의 전하량 +${Z}은 전자를 빼고 더해도 그대로예요.</p></div></div></div>
+<div class="sheet"><h3>꼭 기억할 것</h3><ul class="keys">
+<li><b>원자</b>: 원자핵 (+)전하량 = 전자 수 → 중성</li>
+<li><b>양이온</b>: 전자를 <b>잃음</b> → 전자 수 &lt; 원자핵 전하량</li>
+<li><b>음이온</b>: 전자를 <b>얻음</b> → 전자 수 &gt; 원자핵 전하량</li>
+<li><span class="mk">이온의 전하 = 원자핵 전하량 − 전자 수</span></li>
+<li>이온이 되어도 <span class="mk">원자핵의 전하량은 그대로</span></li>
+<li>거꾸로 구하기 · 양이온: 원자 전자 = 이온 전자 + 잃은 수 · 음이온: 원자 전자 = 이온 전자 − 얻은 수</li></ul></div></div>
+${oxCard('ion')}`};
+
+/* ---------- 밀도·분리 ---------- */
+const dLab=d=>S.vol<=0?'부피를 입력하세요.':Math.abs(d-1)<.02?'물과 같은 밀도(1 g/mL)':Math.abs(d-.789)<.02?'에탄올과 같은 밀도(0.789 g/mL)':d>1?'물보다 커요 → 물에 가라앉아요':'물보다 작아요 → 물에 떠요';
+const fmt=d=>S.vol>0?d.toFixed(3).replace(/\.?0+$/,''):'—';
+const vDens=()=>{const d=S.vol>0?S.mass/S.vol:0;
+return `<h2>밀도와 혼합물의 분리</h2><p class="lead">기출 7번, 8번에 필요한 내용이에요.</p>
+<div class="grid"><div class="sheet" id="c-dens"><h3>밀도 계산기</h3><div class="calc"><label>질량(g)<input id="m" type="number" min="0" step="0.1" value="${S.mass}" inputmode="decimal"></label><label>부피(mL)<input id="v" type="number" min="0" step="0.1" value="${S.vol}" inputmode="decimal"></label></div>
+<div class="res"><span class="big" id="dv" style="font-size:34px">${fmt(d)}</span> g/mL<br><span id="dl">${dLab(d)}</span></div><p class="score" style="margin-top:8px">물 1 g/mL · 에탄올 0.789 g/mL</p></div>
+<div class="sheet"><h3>꼭 기억할 것</h3><ul class="keys"><li><span class="mk">밀도 = 질량 ÷ 부피</span></li><li><b>질량·부피는 물질의 특성이 아니에요</b>(양에 따라 달라짐).</li><li><span class="mk">밀도는 물질의 특성</span>: 양과 관계없이 물질마다 일정(같은 온도·압력)</li><li>밀도가 같으면 같은 물질일 수 있어요. 밀도가 큰 것이 아래로 가라앉아요.</li></ul></div></div>
+<div class="sheet sp" id="c-sep"><h3>혼합물의 분리 · 어떤 특성의 차이를 이용하나?</h3><div class="two">
+<div><svg class="fig" viewBox="0 0 260 170" style="max-width:300px;margin:0 auto" role="img" aria-label="증류 장치"><path d="M60 40 v24 l-34 70 q-3 8 6 8 h76 q9 0 6-8 l-34-70 v-24z" fill="var(--glass)" stroke="var(--edge)" stroke-width="1.6"/><path d="M40 112 h60 l10 20 q3 8-6 8 h-68 q-9 0-6-8z" fill="var(--hot)" opacity=".28"/><path d="M74 46 q60-30 110 40" fill="none" stroke="var(--edge)" stroke-width="4"/><rect x="170" y="100" width="40" height="44" rx="4" fill="var(--glass)" stroke="var(--edge)" stroke-width="1.4"/><rect x="172" y="124" width="36" height="18" fill="var(--cold)" opacity=".4"/><text x="190" y="164" text-anchor="middle" font-size="14" fill="var(--ink)">먼저 나옴</text><text x="70" y="164" text-anchor="middle" font-size="14" fill="var(--ink)">가열</text></svg>
+<ul class="keys"><li><b>증류</b> · <span class="mk">끓는점 차</span> 이용</li><li><b>끓는점이 낮은 물질이 먼저</b> 끓어 나와요.</li><li>예: 원유 분리(휘발유 등), 바닷물에서 식수 얻기</li></ul></div>
+<div><svg class="fig" viewBox="0 0 260 170" style="max-width:300px;margin:0 auto" role="img" aria-label="분별 깔때기"><path d="M100 14 h60 l-6 10 q40 30 0 90 h-48 q-40-60 0-90z" fill="var(--glass)" stroke="var(--edge)" stroke-width="1.6"/><path d="M96 70 h68 q2 22-10 44 h-48 q-12-22-10-44z" fill="var(--pri)" opacity=".38"/><path d="M104 40 h52 q8 14 8 30 h-68 q0-16 8-30z" fill="var(--mark)" opacity=".55"/><rect x="124" y="114" width="12" height="30" fill="var(--edge)"/><rect x="116" y="124" width="28" height="6" rx="3" fill="var(--edge)"/><text x="190" y="58" font-size="14" fill="var(--ink)">밀도 작음</text><text x="190" y="96" font-size="14" fill="var(--ink)">밀도 큼</text><text x="130" y="164" text-anchor="middle" font-size="14" fill="var(--ink)">아래층이 먼저 나옴</text></svg>
+<ul class="keys"><li><b>분별 깔때기</b> · 섞이지 않는 액체의 <span class="mk">밀도 차</span> 이용</li><li><b>밀도가 큰 액체가 아래층</b>, 콕을 열면 먼저 나와요.</li><li>예: 물과 식용유 분리</li></ul></div></div></div>
+${oxCard('dens')}`};
+function densInit(){const m=document.getElementById('m');if(!m)return;const v=document.getElementById('v');const f=()=>{S.mass=+m.value||0;S.vol=+v.value||0;const d=S.vol>0?S.mass/S.vol:0;document.getElementById('dv').textContent=fmt(d);document.getElementById('dl').textContent=dLab(d);save()};m.addEventListener('input',f);v.addEventListener('input',f)}
+
+/* ---------- 해설 ---------- */
+const vSol=()=>`<h2>문제 해설</h2><p class="lead">먼저 풀어 본 뒤 <b>해설 보기</b>를 누르세요. 막히면 <b>개념 보기</b>로 돌아가요.</p><div class="sol">${Object.entries(SOL).map(([n,[a,items,core]])=>{const q=QI[n],op=S.open[n];
+return `<article class="solq" id="s-${n}"><header><div><h3>${n}번 <span class="meta">· ${q[0]} · ${q[3]}</span></h3></div><div class="row"><button class="btn ghost" data-a="go" data-v="${n}">개념 보기</button><button class="btn" data-a="open" data-v="${n}">${op?'해설 접기':'해설 보기'}</button></div></header>
+<div class="${op?'':'hidden'}"><p style="margin:12px 0 0">정답 <span class="ans">${a}</span></p><ul>${items.map(([k,t,o])=>`<li><b class="${o?'o':'x'}">${k}${/^[ㄱ-ㄷ]$/.test(k)?(o?' ○':' ×'):''}</b> ${t}</li>`).join('')}</ul><div class="core"><b>핵심</b> ${core}</div></div></article>`}).join('')}</div>`;
+
+const V={state:vState,gas:vGas,ion:vIon,dens:vDens,sol:vSol};
+const main=document.getElementById('main'),tabs=document.getElementById('tabs'),qs=document.getElementById('qs'),qbar=document.getElementById('qbar');
+let curQ=null;
+function render(){stopAnim();document.body.dataset.t=S.tab;
+tabs.innerHTML=TABS.map(([k,t,s])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${t}<small>${s}</small></button>`).join('');
+qs.innerHTML='<span>막힌 문제</span>'+[1,2,3,4,5,6,7,8].map(n=>`<button class="${curQ===n?'on':''}" data-a="q" data-v="${n}" aria-label="${n}번 문제">${n}</button>`).join('');
+qbar.innerHTML=curQ?`<div class="qbar"><div><b>${curQ}번 · ${QI[curQ][0]}</b> <span class="muted score">${QI[curQ][3]}</span></div><div class="row"><button class="btn ghost" data-a="go" data-v="${curQ}">개념 보기</button><button class="btn" data-a="sol" data-v="${curQ}">해설 보기</button></div></div>`:'';
+main.innerHTML=V[S.tab]();if(S.tab==='state')stateInit();if(S.tab==='gas')gasInit();if(S.tab==='dens')densInit();save()}
+const jump=id=>{const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:red?'auto':'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+const setTab=t=>{S.tab=t;try{history.replaceState(null,'','#'+t)}catch(e){}};
+const H={tab:v=>{setTab(v);render();window.scrollTo({top:0})},
+q:v=>{curQ=+v;render();},
+go:v=>{curQ=+v;setTab(QI[v][1]);render();jump(QI[v][2])},
+sol:v=>{curQ=+v;S.open[v]=true;setTab('sol');render();jump('s-'+v)},
+open:v=>{S.open[v]=!S.open[v];const y=window.scrollY;render();window.scrollTo({top:y})},
+ox:v=>{const[k,x]=v.split(':');S.ox[k]=+x;const y=window.scrollY;render();window.scrollTo({top:y})},
+chg:v=>{const[to,n,k]=v.split(':');const from=S.st;S.st=to;lastChg=[from,n,k];heatT=red?0:150;if(to==='g')SP.forEach(p=>{const a=Math.random()*6.283;p.vx=Math.cos(a)*3;p.vy=Math.sin(a)*3});const y=window.scrollY;render();window.scrollTo({top:y})},
+gm:v=>{S.gm=v;gV=0;render()},
+lv:v=>{if(S.gm==='p')S.pl=Math.max(1,Math.min(3,S.pl+ +v));else S.tl=Math.max(1,Math.min(3,S.tl+ +v));const y=window.scrollY;render();window.scrollTo({top:y})},
+el:v=>{S.el=v;S.e=EL.find(x=>x[0]===v)[1];render()},
+e:v=>{const z=EL.find(x=>x[0]===S.el)[1];S.e=Math.max(Math.max(0,z-3),Math.min(z+3,S.e+ +v));render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=H[b.dataset.a];if(f)f(b.dataset.v)});
+document.getElementById('rst').addEventListener('click',()=>{S.ox={};render()});
+const h=(location.hash||'').slice(1);if(V[h])S.tab=h;
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(V[k]&&k!==S.tab){S.tab=k;render()}});
+render();
+}
+</script>
+</body>
+</html>
